@@ -129,15 +129,26 @@ async def subnet_spray_discover(callback):
 
     try:
         while True:
+            if SESSIONS:
+                await asyncio.sleep(5)
+                continue
+
             for target_ip in targets:
+                if SESSIONS:
+                    break
+
                 for p in packets:
                     try:
                         transport.sendto(p, (target_ip, 32108))
                     except Exception:
                         pass
+
+                await asyncio.sleep(0.02)
+
             await asyncio.sleep(5)
     finally:
         transport.close()
+
 
 
 async def amain():
