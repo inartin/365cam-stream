@@ -1,0 +1,10 @@
+services:
+  365cam-stream:
+    build: .
+    container_name: 365cam-stream
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - path: .env.example  # general defaults
+      - path: .env          # Override with your own values if necessary (optional)
+        required: false

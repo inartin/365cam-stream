@@ -40,7 +40,7 @@ Your camera likely works if:
 **1. Clone and install:**
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/365cam-stream.git
+git clone https://github.com/inartin/365cam-stream.git
 cd 365cam-stream
 python3 -m venv venv
 source venv/bin/activate
@@ -84,6 +84,67 @@ Press `Ctrl+C` in the terminal.
 cd 365cam-stream
 source venv/bin/activate
 python stream.py
+```
+
+## Run in your own Docker
+
+This repo provides minimal configuration files to build your own image. There are currently no prebuild images though.
+In order to build and run image yourself, assuming you have docker installed, steps are pretty straight forward:
+
+**1. Clone this repo locally:**
+
+```bash
+git clone https://github.com/inartin/365cam-stream.git
+cd 365cam-stream
+```
+
+**2. Configure:**
+
+```bash
+cp .env.example .env
+```
+
+Open `.env` in any text editor and set your camera's IP:
+
+```
+CAMERA_IP=192.168.0.100     # Replace with your camera's IP address
+PPPP_USER=admin             # Usually "admin" — don't change unless needed
+PPPP_PASS=6666              # Usually "6666" — don't change unless needed
+WEB_PORT=4000               # Port for the local web viewer
+```
+
+> **Don't know the camera IP?** Set `CAMERA_IP=255.255.255.255` to auto-discover all cameras on your network. Or check your router's connected devices list.
+
+Adjust `compose.yml` file if needed.
+
+**3. Build and run Docker Image:**
+
+```bash
+docker compose up --build -d .
+```
+
+In `compose.yml` network mode uses host network, this is needed for broadcast discovery to work.
+Cross-network connections may not work, some cameras expect local connections to originate from same subnet.
+Also, port 4000 (or other, from .env) is bound on host IP because of host network mode.
+
+**4. Open your browser:**
+
+Go to **http://dockerhost:4000** — you should see your camera's live feed.
+
+If you need raw MJPEG URL use your web browser DevTools - you will find it on Network Tab. If not, refresh the page.
+
+**5. Troubleshoot:**
+
+If you face some issues, just look at container logs.
+```bash
+docker logs -f 365cam-stream
+```
+After raising `LOG_LEVEL` you need to re-build or at least re-create the container with command from point 3.
+
+**5. Stop:**
+
+```bash
+docker stop 365cam-stream
 ```
 
 ---
