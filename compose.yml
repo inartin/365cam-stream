@@ -1,0 +1,8 @@
+services:
+  365cam-stream:
+    build: .
+    container_name: 365cam-stream
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - .env  # copy from .env.example first, adjust if needed. Override with your own values if necessary.
