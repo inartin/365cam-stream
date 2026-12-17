@@ -120,7 +120,7 @@ Adjust `compose.yml` file if needed.
 **3. Build and run Docker Image:**
 
 ```bash
-docker compose up --build -d .
+docker compose up --build -d
 ```
 
 In `compose.yml` network mode uses host network, this is needed for broadcast discovery to work.
