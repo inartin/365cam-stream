@@ -179,6 +179,7 @@ The web page has buttons like Fullscreen, Start/Stop Video, Resolution, and Rebo
 **No device found**
 - Camera is off, on a different network, or IP is wrong
 - Try `CAMERA_IP=255.255.255.255` for broadcast discovery
+- Auto-discovery keeps looking for cameras while others are connected. It pauses when UDP packets are waiting to be sent and resumes when the queue clears. Refresh the viewer to see newly discovered cameras.
 - Verify the camera is reachable: `ping <camera-ip>`
 
 **Auth failed (result: -3)**

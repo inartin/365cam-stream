@@ -131,10 +131,16 @@ async def subnet_spray_discover(callback):
         while True:
             for target_ip in targets:
                 for p in packets:
+                    # Keep at most one discovery datagram queued in asyncio.
+                    while transport.get_write_buffer_size():
+                        await asyncio.sleep(0.1)
                     try:
                         transport.sendto(p, (target_ip, 32108))
                     except Exception:
                         pass
+
+                await asyncio.sleep(0.02)
+
             await asyncio.sleep(5)
     finally:
         transport.close()
